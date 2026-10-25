@@ -1200,30 +1200,24 @@ sourceInput.addEventListener(
           return;
         }
 
-        // 体験会予約と同じく、先にプロフィール取得と送信権限の状態確認を行う。
+        // 体験会予約と同じくプロフィールを取得する。
         const profile = await liff.getProfile();
         lineUserId = profile.userId || '';
         lineDisplayName = profile.displayName || '';
 
+        // chat_message.write はLIFFの公開APIで同意を取得する。
+        // queryがpromptでも、送信前にSDKのsendMessagesを実行する。
         try {
-          const context = liff.getContext();
-          const inOfficialLineChat = liff.isInClient() && context && context.type === 'utou';
-          if (inOfficialLineChat && liff.permission && typeof liff.permission.query === 'function') {
-            let permission = await liff.permission.query('chat_message.write');
+          if (liff.permission && typeof liff.permission.requestAll === 'function') {
+            await liff.permission.requestAll();
+          }
+          if (liff.permission && typeof liff.permission.query === 'function') {
+            const permission = await liff.permission.query('chat_message.write');
             linePermissionState = permission.state || 'unknown';
-            // LINE SDKの公開APIに従い、未許可なら同意画面を出して再確認する。
-            if (permission.state !== 'granted' && typeof liff.permission.request === 'function') {
-              try {
-                await liff.permission.request('chat_message.write');
-                permission = await liff.permission.query('chat_message.write');
-                linePermissionState = permission.state || 'unknown';
-              } catch (_) {}
-            }
             canSendLineMessage = permission.state === 'granted';
           }
         } catch (_) {
-          canSendLineMessage = false;
-          linePermissionState = 'error';
+          linePermissionState = 'unknown';
         }
 
         idToken =
@@ -1399,7 +1393,7 @@ async function sendSurveyNotification() {
       permissionState: typeof linePermissionState === 'string' ? linePermissionState : 'unknown'
     };
     // 体験会予約と同じく、公式LINEの1対1トークからだけ送信する。
-    if (!inClient || ['group', 'room', 'square_chat'].includes(lineMessageDelivery.contextType) || (typeof canSendLineMessage === 'boolean' && canSendLineMessage === false)) {
+    if (!inClient || ['group', 'room', 'square_chat'].includes(lineMessageDelivery.contextType)) {
       lineMessageDelivery.status = 'unsupported_context';
       return;
     }
