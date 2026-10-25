@@ -8,7 +8,7 @@ body{font-family:system-ui,sans-serif;margin:24px auto;padding:0 20px;max-width:
 </style>
 <h1>LINE送信確認</h1>
 <p>店舗管理者向けの確認画面です。アンケート回答の保存・クーポンの発行は行いません。</p>
-<p>下のボタンを押すと、開いた元の1対1トークへ、お客様側から「初回来場アンケート」を1通送信します。</p>
+<p>下のボタンを押すと、開いた元の1対1トークへ、お客様側から「初回来場アンケート回答」を1通送信します。</p>
 <button id="send" disabled>LINE接続を確認中…</button>
 <pre id="result" aria-live="polite">読み込み中…</pre>
 <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
@@ -38,7 +38,7 @@ async function start() {
       button.textContent = '公式LINEのトークから開いてください';
     } else {
       button.disabled = false;
-      button.textContent = '「初回来場アンケート」を1通送って確認';
+      button.textContent = '「初回来場アンケート回答」を1通送って確認';
       report.result = '確認ボタンを押してください。';
     }
   } catch (error) {
@@ -54,7 +54,7 @@ button.addEventListener('click', async () => {
   let timer;
   try {
     await Promise.race([
-      liff.sendMessages([{type:'text',text:'初回来場アンケート'}]),
+      liff.sendMessages([{type:'text',text:'初回来場アンケート回答'}]),
       new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('LINE_SEND_TIMEOUT')),15000);})
     ]);
     report.result = '送信成功：店舗側のトークでも確認してください。';
