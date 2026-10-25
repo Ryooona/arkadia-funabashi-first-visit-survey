@@ -1156,7 +1156,7 @@ sourceInput.addEventListener(
     let accessToken = '';
     let lineUserId = '';
     let lineDisplayName = '';
-    // 起動直後はSDK自身の送信処理に判定を委ねる。LIFF内で権限を確認できた場合だけ、start()で確定値へ更新する。
+    // 体験会予約と同じく、LIFF起動時に送信権限を確認する。
     let canSendLineMessage = false;
     let linePermissionState = 'unknown';
 
