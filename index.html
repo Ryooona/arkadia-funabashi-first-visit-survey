@@ -77,6 +77,20 @@
       line-height: 1.5;
     }
 
+    .account-notice {
+      margin: 0 0 18px;
+      color: #6b7280;
+      font-size: 13px;
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+    }
+
+    .account-notice a {
+      color: #4b5563;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
     .lead {
       margin: 0 0 28px;
       color: var(--muted);
@@ -262,8 +276,12 @@
 
     <form id="survey">
 
+      <p class="account-notice">
+        Poker Players Pass（PPP）のアカウント登録がお済みでない方は、先に<a href="https://ppp.arkadia.bet/user" target="_blank" rel="noopener noreferrer">こちら</a>からアカウント作成をお願いいたします。
+      </p>
+
       <label for="pppNickname">
-        PPPプレイヤーネーム
+        プレイヤーネーム
         <span class="required">必須</span>
       </label>
 
@@ -1308,7 +1326,7 @@ form.addEventListener(
     confirmContent.innerHTML = '';
 
 const confirmItems = [
-  ['PPPプレイヤーネーム', pppNicknameInput.value],
+  ['プレイヤーネーム', pppNicknameInput.value],
   ['PPP ID', pppIdInput.value],
   ['年齢', ageInput.value],
   ['性別', genderInput.value],
